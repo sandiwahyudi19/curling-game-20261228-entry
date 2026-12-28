@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Hog Line Heroes — Curling vs the AI Skip</title>
+<meta name="description" content="A complete browser curling match: aim, weight, handle turn, sweeping, takeouts, hammer rule and an AI skip that simulates its shots.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <span id="brandStone" aria-hidden="true"></span>
+      <div>
+        <h1>Hog Line Heroes</h1>
+        <p id="tagline">Curling vs the AI skip</p>
+      </div>
+    </div>
+    <div id="topButtons">
+      <button id="btnSpeed" class="chip" title="Game speed (F)">1.5&times;</button>
+      <button id="btnSound" class="chip" title="Sound on/off (M)">&#128266;</button>
+      <button id="btnPause" class="chip" title="Pause (P)">&#10073;&#10073;</button>
+      <button id="btnHelp" class="chip" title="How to play (H)">?</button>
+    </div>
+  </header>
+
+  <section id="scorebar" aria-label="Scoreboard">
+    <div class="team you">
+      <span class="dot red"></span>
+      <span class="teamName">You</span>
+      <span class="hammer" id="hammerYou" title="Hammer (last stone)">&#128296;</span>
+      <span class="stonesLeft" id="stonesYou"></span>
+      <strong id="scoreYou">0</strong>
+    </div>
+    <div id="endInfo">
+      <span id="endLabel">End 1 of 4</span>
+      <span id="turnLabel">Your stone</span>
+    </div>
+    <div class="team ai">
+      <strong id="scoreAi">0</strong>
+      <span class="stonesLeft" id="stonesAi"></span>
+      <span class="hammer" id="hammerAi" title="Hammer (last stone)">&#128296;</span>
+      <span class="teamName">AI Skip</span>
+      <span class="dot yellow"></span>
+    </div>
+  </section>
+
+  <main id="stage">
+    <canvas id="sheet" width="520" height="720"></canvas>
+    <canvas id="minimap" width="86" height="560" aria-label="Full sheet overview"></canvas>
+
+    <div id="banner" class="hidden"><span id="bannerText"></span></div>
+
+    <div id="overlay">
+      <div id="overlayCard">
+        <h2 id="overlayTitle">Hog Line Heroes</h2>
+        <p id="overlayBody"></p>
+        <div id="overlayExtra"></div>
+        <div id="overlayButtons"></div>
+      </div>
+    </div>
+  </main>
+
+  <section id="controls">
+    <div id="aimRow">
+      <div class="ctlGroup" id="spinGroup">
+        <label>Handle turn</label>
+        <div class="segRow">
+          <button id="spinIn" class="seg" title="In-turn, curls left (Q)">&#8634; In</button>
+          <button id="spinOut" class="seg" title="Out-turn, curls right (E)">Out &#8635;</button>
+        </div>
+        <input id="spinAmt" type="range" min="0" max="100" value="55" aria-label="Rotation amount">
+        <span class="ctlHint" id="spinHint">curls left</span>
+      </div>
+
+      <div class="ctlGroup" id="weightGroup">
+        <label>Weight</label>
+        <div id="weightMeter">
+          <div id="weightZones">
+            <span class="zone guard" style="left:0%;width:40%">Guard</span>
+            <span class="zone draw" style="left:40%;width:12%">Draw</span>
+            <span class="zone hit" style="left:52%;width:26%">Hit</span>
+            <span class="zone peel" style="left:78%;width:22%">Peel</span>
+          </div>
+          <div id="weightFill"></div>
+          <div id="weightNeedle"></div>
+        </div>
+        <span class="ctlHint" id="weightHint">hold SPACE or the button, release to deliver</span>
+      </div>
+
+      <div class="ctlGroup" id="angleGroup">
+        <label>Aim</label>
+        <div class="segRow">
+          <button id="aimLeft" class="seg" title="Aim left (Left arrow)">&#9664;</button>
+          <button id="aimCentre" class="seg" title="Aim at the button (C)">&#8857;</button>
+          <button id="aimRight" class="seg" title="Aim right (Right arrow)">&#9654;</button>
+        </div>
+        <span class="ctlHint">drag on the ice or use arrow keys</span>
+      </div>
+    </div>
+
+    <div id="actionRow">
+      <button id="btnThrow">HOLD TO CHARGE<br><small>release to deliver</small></button>
+      <button id="btnSweep" class="hidden">SWEEP!<br><small>hold SPACE</small></button>
+      <div id="sweepHeatWrap" class="hidden">
+        <label>Brush heat</label>
+        <div id="sweepHeat"><div id="sweepHeatFill"></div></div>
+      </div>
+      <button id="btnReplay" class="chipBtn" title="Replay the last shot trajectory (R)">&#8635; Replay</button>
+      <button id="btnRestart" class="chipBtn" title="Restart match">Restart</button>
+    </div>
+    <p id="message" role="status"></p>
+  </section>
+
+  <section id="panels">
+    <div class="panel" id="endsPanel">
+      <h3>Ends</h3>
+      <table id="endsTable"><thead><tr><th></th></tr></thead><tbody></tbody></table>
+    </div>
+    <div class="panel" id="historyPanel">
+      <h3>Shot history</h3>
+      <ol id="historyList" reversed></ol>
+    </div>
+  </section>
+
+  <footer>
+    <p>Closest stone to the button scores one for every stone nearer than the
+    opponent's best. Hammer goes to the team that did not score; a blank end
+    keeps it. Guards in the free-guard zone are protected for the first four
+    stones. Keys: arrows aim, Q/E turn, W/S rotation, SPACE charge &amp; sweep,
+    F speed, R replay, P pause, M mute, H help.</p>
+  </footer>
+</div>
+<script src="src/main.js"></script>
+</body>
+</html>
